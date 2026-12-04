@@ -1,0 +1,20 @@
+// use prisma-8
+
+model City {
+  id     Int     @id @default(autoincrement())
+  name   String
+  events Event[]
+
+  @@map("tb_city")
+}
+
+model Event {
+  id     Int    @id @default(autoincrement())
+  name   String
+  date   Date
+  url    String
+  cityId Int
+  city   City   @relation(fields: [cityId], references: [id])
+
+  @@map("tb_event")
+}
