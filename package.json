@@ -1,0 +1,33 @@
+{
+  "name": "city",
+  "version": "0.0.1-SNAPSHOT",
+  "description": "Demo project for Spring Boot (cities and events REST API), deployed on Prisma Compute",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "node --check module.mjs && node --check service.mjs && node --check server.mjs",
+    "test": "node --test",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@prisma/composer": "0.40.0",
+    "@prisma/composer-prisma-cloud": "0.40.0",
+    "@prisma/orm-postgres": "8.0.0-rc.25",
+    "effect": "4.1.4",
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.20.0",
+    "prisma": "8.0.0-rc.35"
+  },
+  "overrides": {
+    "effect": "4.1.4",
+    "@effect/platform-bun": "4.1.4",
+    "@effect/platform-node": "4.1.4",
+    "@effect/platform-node-shared": "4.1.4"
+  }
+}
